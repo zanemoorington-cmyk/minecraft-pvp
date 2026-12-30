@@ -1,0 +1,9 @@
+node_modules
+artifacts
+attachments
+screenshots
+.grok
+.tanstack
+.vercel
+.project_id
+.node_modules.lock

@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #171615;
+  --color-rich: #000000;
+  --color-canvas: #313131;
+  --color-surface: #1d1e1e;
+  --color-mid: #262423;
+  --color-soft: #3d3938;
+  --color-vanilla: #3c8527;
+  --color-vanilla-bright: #52a535;
+  --color-lime: #a0e081;
+  --color-cream: #ede5e2;
+  --color-muted: #aba09c;
+  --color-gold: #ffc42b;
+  --color-danger: #ff605e;
+  --font-sans: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-pixel: "Press Start 2P", monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    to top,
+    #000000 0%,
+    rgb(0 0 0 / 0.55) 46%,
+    rgb(0 0 0 / 0.12) 100%
+  );
+}
+
+@keyframes arm-weak {
+  0% { transform: translate3d(6%, 10%, 0) rotate(-36deg); }
+  40% { transform: translate3d(-34%, -22%, 0) rotate(18deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes arm-full {
+  0% { transform: translate3d(10%, 4%, 0) rotate(-70deg); }
+  38% { transform: translate3d(-42%, -16%, 0) rotate(28deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes arm-crit {
+  0% { transform: translate3d(4%, -8%, 0) rotate(-84deg); }
+  36% { transform: translate3d(-40%, -6%, 0) rotate(22deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes arm-sprint {
+  0% { transform: translate3d(16%, 6%, 0) rotate(-32deg); }
+  40% { transform: translate3d(-48%, -8%, 0) rotate(16deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes arm-axe {
+  0% { transform: translate3d(0, -16%, 0) rotate(-100deg); }
+  46% { transform: translate3d(-30%, 6%, 0) rotate(12deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes arm-block {
+  0% { transform: translate3d(8%, 4%, 0) rotate(-30deg); }
+  30% { transform: translate3d(-8%, 0, 0) rotate(-6deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(-12deg); }
+}
+
+@keyframes dmg-pop {
+  0% { transform: translate3d(-50%, 8px, 0) scale(0.8); opacity: 0; }
+  20% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+  100% { transform: translate3d(-50%, -42px, 0); opacity: 0; }
+}
+
+@keyframes spark {
+  to { transform: translate3d(var(--dx), var(--dy), 0) scale(0.3); opacity: 0; }
+}
+
+.arm-swing {
+  transform-origin: 78% 86%;
+  will-change: transform;
+}
+
+.go-weak { animation: arm-weak 0.16s cubic-bezier(0.15, 0.7, 0.2, 1) both; }
+.go-full { animation: arm-full 0.2s cubic-bezier(0.12, 0.75, 0.2, 1) both; }
+.go-crit { animation: arm-crit 0.18s cubic-bezier(0.12, 0.8, 0.2, 1) both; }
+.go-sprint { animation: arm-sprint 0.18s cubic-bezier(0.1, 0.85, 0.2, 1) both; }
+.go-axe { animation: arm-axe 0.22s cubic-bezier(0.2, 0.7, 0.15, 1) both; }
+.go-block { animation: arm-block 0.14s ease-out both; }
+
+.dmg-pop {
+  animation: dmg-pop 0.55s ease-out both;
+}
+
+.spark {
+  animation: spark 0.45s ease-out both;
+}
+
+.copy-on {
+  outline: 1px dashed var(--color-lime);
+  outline-offset: 6px;
+  cursor: text;
+}
+
+.copy-on:focus {
+  outline-style: solid;
+  background: rgb(0 0 0 / 0.35);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-vanilla);
+  padding: 0.7rem 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: background 160ms ease;
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 2px solid var(--color-lime);
+  background: transparent;
+  padding: 0.7rem 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  transition: background 160ms ease, color 160ms ease;
+}
