@@ -273,8 +273,6 @@ function Home() {
         </div>
       </section>
 
-      </section>
-
       <section id="editions" className="scroll-mt-20 bg-ink">
         <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
           <p className="font-pixel text-xs tracking-widest text-lime">EDITIONS</p>
